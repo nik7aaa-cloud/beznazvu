@@ -1,0 +1,9 @@
+FROM --platform=linux/386 debian:bookworm-slim
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -s /bin/bash dodavatel
+WORKDIR /home/dodavatel/ukazka
+COPY ./moje-skripty/ .
+RUN chown -R dodavatel:dodavatel /home/dodavatel
+USER dodavatel
+CMD ["/bin/bash"]
